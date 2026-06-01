@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonic Admin</title>
+    <link rel="stylesheet" href="AdminSonic.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>Sonic Admin</h2>
+        <ul class="sidebar-menu">
+            <li><a onclick="switchAdminPage('dashboard-page')" id="nav-dashboard-page" class="active">Thống Kê</a></li>
+            <li><a onclick="switchAdminPage('manage-page')" id="nav-manage-page">Danh Sách</a></li>
+            <li><a onclick="openAddForm()">Thêm Mới</a></li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <!-- TRANG 1: DASHBOARD -->
+        <div id="dashboard-page" class="admin-page active">
+            <div class="page-header">
+                <h1>Bảng Thống Kê</h1>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Tổng Game</h4>
+                    <h2 id="stat-total-games">0</h2>
+                </div>
+                <div class="stat-card">
+                    <h4>Lượt Xem</h4>
+                    <h2 style="color:var(--success);">14K</h2>
+                </div>
+                <div class="stat-card">
+                    <h4>Server</h4>
+                    <h2 style="color:#ea580c;">Online</h2>
+                </div>
+            </div>
+        </div>
+        <!-- TRANG 2: DANH SÁCH BAN QUẢN TRỊ -->
+        <div id="manage-page" class="admin-page">
+            <div class="page-header">
+                <h1>Quản Lý Game</h1>
+                <button class="btn btn-success" onclick="openAddForm()">+ Thêm</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hình Ảnh</th>
+                        <th>Tên Game</th>
+                        <th>Mô Tả</th>
+                        <th>Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-table-body"></tbody>
+            </table>
+        </div>
+        <!-- TRANG 3: FORM ĐIỀU CHỈNH THÔNG TIN VÀ LINK ẢNH -->
+        <div id="form-page" class="admin-page">
+            <div class="page-header">
+                <h1 id="form-page-title">Sửa Game</h1>
+            </div>
+            <div class="admin-form">
+                <form id="sonic-game-form" onsubmit="saveGameData(event)">
+                    <input type="hidden" id="form-game-id">
+                    <div class="form-group">
+                        <label>Tên Trò Chơi</label>
+                        <input type="text" id="form-game-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Đường Dẫn Hình Ảnh (URL)</label>
+                        <input type="text" id="form-game-image" placeholder="Dán link ảnh từ Internet vào đây...">
+                    </div>
+                    <div class="form-group">
+                        <label>Mô Tả</label>
+                        <textarea id="form-game-desc" rows="5" required></textarea>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-primary">Lưu</button>
+                        <button type="button" class="btn" onclick="switchAdminPage('manage-page')">Hủy</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="Adminsonic.js"></script>
+</body>
+</html>
